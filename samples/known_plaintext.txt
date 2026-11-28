@@ -1,0 +1,24 @@
+# 已知明文对（用于还原 F5d12baec_11 字符串解密算法）
+# 格式：tag(2字节) + hex密文(2N hex) → 明文(N字节)
+# 关键规律：tag[1] == 密文[0] XOR 明文[0]（即 keystream 首字节）
+
+ONLINE  ::  h(  + 676766646A72        -> ONLINE
+OFFLINE ::  (%  + 6A64656C707066      -> OFFLINE
+HIGHRISK::  u[  + 13131E160D170E17    -> HIGHRISK
+ipOrHost::  DA  + 283210360D33383C    -> ipOrHost
+
+# 推导出的 keystream（含 tag[1] 作为 K[0]）：
+# ONLINE   K = [28,29,2A,2D,24,37]            tag[0]=68
+# OFFLINE  K = [25,22,23,20,39,3E,23]         tag[0]=28
+# HIGHRISK K = [5B,5A,59,5E,5F,5E,5D,5C]      tag[0]=75
+# ipOrHost K = [41,42,5F,44,45,5C,4B,48]      tag[0]=44
+
+# 观察：
+# - K 前几个字节有规律（递增/递减 1），后跳变 → 疑似 RC4 或 LCG+查表 PRNG
+# - tag[0] 是 PRNG 种子/密钥，tag[1] 是 PRNG 首个输出字节（= K[0]）
+# - 密文[i] = 明文[i] XOR K[i+1]  （K[0] 已在 tag[1]，hex 从 K[1] 开始）
+
+# 更多待验证明文对（从 Kotlin @Metadata d2 已知枚举/字段名）：
+# - NodeType 枚举 3 个值已确认（ONLINE/OFFLINE/HIGHRISK）
+# - FirewallRule Gson 字段：id(明文)/ipOrHost(DA...)/port/enabled
+# - 常量：TAG="NailongPort"、CH_ID="nailong_port2"、CH_NAME="奶龙端口"、BASE_PORT=38666

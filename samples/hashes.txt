@@ -1,0 +1,26 @@
+# 样本与关键产物哈希（不含样本本体）
+target.apk (龙端口7.8.apk)
+  sha256  5414473391c9fa8765ebec83d3ab91860623caf5b6a7ed9e8cb83610fdd7d214
+  md5     8f0bcb83c9a38114b457bbb9138ccca9
+  size    18595895
+
+unpacked/classes.dex
+  sha256  06d4bda92ae61f15156cdf16872dfb3e...   (前缀)
+  size    9146070
+  合法 DEX 段  0x0000-0x413C  (16700 B)
+  VBPD 容器    0x413C-EOF    (9129370 B)
+
+assets/main.jar (解密后)
+  sha256  5bbd9d9ba1796640aead1c76298f5578...   (前缀)
+
+lib/arm64-v8a/libcore.so                                                e98b372f12187ec5ca79556bc73511fa997ada68eb4dba79fe824ba07a1842c6
+lib/armeabi-v7a/libcore.so                                              0845d7b473c8e04e043680f5884975888365d16615f2fa6e92f5aefc6de698f9
+assets/l5d12baec_a64.so                                                 94e628be672c188a5d75d239ae3a2a80055aa7f6a4ec31264f46fde95a799789
+assets/l5d12baec_a32.so                                                 97dc94951adbf07fadb5b45ba710d6994650d02335e2f9f1b4d2f3cbb5671c75
+assets/l5d12baec_x64.so                                                 67be53dfce6f1de99118ab415d3217b6933e9804eecfc548eb307bbeeb2e8de7
+assets/l5d12baec_x86.so                                                 cffd105156fe91c38c1372c8fc0fa8ae04443bad98170e5a5fede4ec895e7d61
+
+# 运行时 dump（设备相关，仅供核对）
+native_dump/vm_interpreter.so  733184 B  (ELF 内嵌于 [anon:.bss] 偏移 0x2EB000)
+native_dump/vm_image.bin       802816 B  (按 vaddr 拉直的完整映像)
+dex_dump/vbp_real_<pid>_0..7.dex       8 个 / 约 43 MB

@@ -1,0 +1,11 @@
+# 静态部分（解 assets / 剥脚本壳 / 解字符串）只用标准库，不需要装任何东西。
+# 下面这条只有在你需要自己重新反汇编内置解释器时才用得上：
+#
+#   python -c "import capstone; ..."       # 反汇编 vm_image.bin
+#
+# capstone>=5.0
+#
+# 设备侧需要 adb（platform-tools）与一台已 root 的设备，这些不是 pip 包：
+#   adb          -> https://developer.android.com/tools/releases/platform-tools
+#   baksmali     -> https://github.com/baksmali/smali/releases （反汇编 dump 出的 DEX）
+#   apksigner    -> Android SDK build-tools（只在你打算重打包时用到）

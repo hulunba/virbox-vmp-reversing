@@ -1,0 +1,15 @@
+# 样本与解包产物不入库
+*.apk
+*.dex
+*.so
+*.bin
+unpacked/
+dex_dump/
+native_dump/
+dec_assets/
+sh_payload/
+smali_out/
+__pycache__/
+_rt/
+*.log
+

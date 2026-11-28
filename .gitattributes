@@ -1,0 +1,16 @@
+# 脚本在 Windows 上编辑过。若被 CRLF 化，shebang 会变成 "bad interpreter"，
+# 而 .sh 的闸门如果被改动则一切校验都失效。这里逐类钉死换行。
+* text=auto eol=lf
+
+*.py    text eol=lf
+*.sh    text eol=lf
+*.md    text eol=lf
+*.yar   text eol=lf
+*.txt   text eol=lf
+*.yml   text eol=lf
+
+*.apk   binary
+*.dex   binary
+*.so    binary
+*.bin   binary
+*.jpg   binary

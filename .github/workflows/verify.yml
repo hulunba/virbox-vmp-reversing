@@ -1,0 +1,36 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 编译检查
+        run: python -m compileall -q tools verify.py
+      - name: 自证向量
+        run: python verify.py
+      - name: CLI 帮助可用
+        run: |
+          python tools/decrypt_assets.py --help
+          python tools/unpack_sh.py --help
+          python tools/dump_native.py --help
+          python tools/dump_vm_full.py --help
+          python tools/probe_mem.py --help
+          python tools/dump_data_seg.py --help
+          python tools/probe_mem.py --help
+          python tools/dexstr.py --help
+          python tools/dump_strings.py --help
+          python tools/decrypt_vm_string.py --help
+          python tools/extract_vm_opcodes.py --help
+          python tools/adbctl.py --help
